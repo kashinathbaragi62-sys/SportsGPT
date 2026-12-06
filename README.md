@@ -120,3 +120,23 @@ Open your browser to **http://localhost:5000**.
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+---
+
+## Deploying to the Cloud (Render / Railway)
+
+> **Note:** Streamlit Community Cloud only serves Streamlit (`st.*`) scripts on port `8501` and runs entrypoints inside a worker thread—it cannot host a Flask + REST API server.
+
+Deploy this repository as a **Python Web Service** on **Render** or **Railway**:
+1. Connect `https://github.com/kashinathbaragi62-sys/SportsGPT`.
+2. Build command: `pip install -r requirements.txt`
+3. Start command (also defined in `Procfile`):
+   ```bash
+   gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4
+   ```
+4. Add environment variables in the dashboard:
+   - `GEMINI_API_KEY` (required)
+   - `SECRET_KEY` (long random string)
+   - `FLASK_ENV=production`
+   - `DATABASE_URL` (optional PostgreSQL URL; defaults to SQLite if unset)
+
