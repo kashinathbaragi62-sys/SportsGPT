@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sportify AI – Your All-in-One Sports Assistant</title>
+  <meta name="description" content="Sportify AI is an intelligent multilingual sports chatbot covering 18+ global sports with live scores, schedules, standings, rules, records, and player stats in English and Kannada." />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-green"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Sportify AI Home">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Sportify AI Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-name">Sportify <span class="accent-gradient">AI</span></span>
+          <span class="brand-sub">All-in-One Sports Assistant</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#explore-sports" class="nav-link">Explore Sports</a>
+        <a href="#chat-workspace" class="nav-link">AI Chat</a>
+        <a href="#live-scores" class="nav-link">Live Scores</a>
+        <a href="#about-us" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="ai-status-pill" id="aiStatusPill" title="Gemini AI Configuration Status">
+          <span class="status-dot {{ 'online' if ai_configured else 'warn' }}"></span>
+          <span class="status-label">{{ 'Gemini Ready' if ai_configured else 'API Key Needed' }}</span>
+        </button>
+
+        <div id="authArea" class="auth-area">
+          <button type="button" class="btn btn-glass btn-sm" id="openAuthBtn">Login / Signup</button>
+        </div>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-badge"></span>
+            <span>18+ Global Sports • Live Feeds • English &amp; ಕನ್ನಡ</span>
+          </div>
+          <h1 class="hero-title">EVERY SPORT.<br /><span class="accent-gradient">ONE AI ASSISTANT.</span></h1>
+          <p class="hero-subtitle">
+            Your intelligent companion for everything happening in the world of sports.
+          </p>
+          <p class="hero-description">
+            Ask natural-language questions in English or Kannada about rules, iconic players, historical records, match tactics, tournaments, and real-time live scores — powered by Google Gemini AI and live sports feeds.
+          </p>
+
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" id="heroStartChatBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Start Chatting
+            </button>
+            <a href="#explore-sports" class="btn btn-outline btn-lg" id="heroExploreBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              Explore Sports
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-value">18+</span>
+              <span class="metric-label">World Sports</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">EN / ಕನ್ನಡ</span>
+              <span class="metric-label">Bilingual AI</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">Live API</span>
+              <span class="metric-label">Scores &amp; Tables</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Telemetry Showcase -->
+        <div class="hero-showcase glass-card">
+          <div class="showcase-header">
+            <div class="showcase-title-row">
+              <span class="live-indicator">LIVE TELEMETRY</span>
+              <span class="showcase-badge">Sportify Neural Engine</span>
+            </div>
+            <p class="showcase-caption">Click any prompt below to ask Sportify AI immediately</p>
+          </div>
+
+          <div class="showcase-prompts" id="heroQuickPrompts">
+            <button type="button" class="showcase-prompt-btn" data-question="Who is the greatest cricket player?" data-sport="cricket">
+              <span class="prompt-tag">Cricket</span>
+              <span>"Who is the greatest cricket player?"</span>
+              <span class="prompt-arrow">→</span>
+            </button>
+            <button type="button" class="showcase-prompt-btn" data-question="Explain Formula 1 racing." data-sport="formula1">
+              <span class="prompt-tag tag-green">Formula 1</span>
+              <span>"Explain Formula 1 racing."</span>
+              <span class="prompt-arrow">→</span>
+            </button>
+            <button type="button" class="showcase-prompt-btn" data-question="What are today's live football scores and Premier League standings?" data-sport="football">
+              <span class="prompt-tag">Live Feed</span>
+              <span>"Today's live football scores &amp; EPL table"</span>
+              <span class="prompt-arrow">→</span>
+            </button>
+            <button type="button" class="showcase-prompt-btn" data-question="ಕಬಡ್ಡಿ ಆಟದ ಇತಿಹಾಸ ಮತ್ತು ನಿಯಮಗಳೇನು?" data-sport="kabaddi" data-lang="kn">
+              <span class="prompt-tag tag-green">ಕನ್ನಡ</span>
+              <span>"ಕಬಡ್ಡಿ ಆಟದ ಇತಿಹಾಸ ಮತ್ತು ನಿಯಮಗಳೇನು?"</span>
+              <span class="prompt-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="showcase-footer">
+            <div class="showcase-stat">
+              <span class="stat-k">Factuality Guard</span>
+              <span class="stat-v">No fabricated stats</span>
+            </div>
+            <div class="showcase-stat">
+              <span class="stat-k">History Sync</span>
+              <span class="stat-v">Saved per session</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sports Categories Section -->
+    <section class="section-block" id="explore-sports">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">GLOBAL ENCYCLOPEDIA</span>
+            <h2 class="section-title">Explore 18 World Sports</h2>
+            <p class="section-desc">
+              Select any sport to explore rules, legends, world records, major tournaments, or launch an instant AI conversation.
+            </p>
+          </div>
+          <div class="sports-controls">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="sportSearchInput" placeholder="Filter sports (e.g. Cricket, F1, Chess)..." aria-label="Filter sports" />
+            </div>
+          </div>
+        </div>
+
+        <div class="category-filter-pills" id="sportGroupPills" role="tablist" aria-label="Sports categories filter">
+          <button type="button" class="filter-pill active" data-group="all">All Sports (18)</button>
+          <button type="button" class="filter-pill" data-group="Team Sports">Team Sports</button>
+          <button type="button" class="filter-pill" data-group="Racquet & Net">Racquet &amp; Net</button>
+          <button type="button" class="filter-pill" data-group="Combat & Strength">Combat &amp; Strength</button>
+          <button type="button" class="filter-pill" data-group="Racing & Mind">Racing &amp; Mind</button>
+          <button type="button" class="filter-pill" data-group="Aquatic & Track">Aquatic &amp; Track</button>
+          <button type="button" class="filter-pill" data-group="Global & Digital">Olympics &amp; Esports</button>
+        </div>
+
+        <div class="sports-grid" id="sportsCardsGrid">
+          <!-- Populated dynamically by sports.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Chat Interface -->
+    <section class="section-block chat-section" id="chat-workspace">
+      <div class="container">
+        <div class="section-head compact">
+          <div>
+            <span class="section-kicker">GEMINI POWERED CONVERSATION</span>
+            <h2 class="section-title">Sportify AI Chat Studio</h2>
+            <p class="section-desc">
+              Choose a sport context, switch seamlessly between English and Kannada, and keep full conversation history.
+            </p>
+          </div>
+        </div>
+
+        <div class="chat-shell glass-card">
+          <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+          <!-- Left Sidebar -->
+          <aside class="chat-sidebar" id="chatSidebar" aria-label="Sports categories and chat history">
+            <div class="sidebar-top">
+              <button type="button" class="btn btn-primary btn-block" id="newChatBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Chat
+              </button>
+              <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+            </div>
+
+            <div class="sidebar-block">
+              <div class="sidebar-label">Response Language</div>
+              <div class="lang-toggle" id="languageToggle" role="group" aria-label="Chatbot language">
+                <button type="button" class="lang-btn active" data-lang="auto">Auto</button>
+                <button type="button" class="lang-btn" data-lang="en">English</button>
+                <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <div class="sidebar-label">Sports Context</div>
+              <div class="sidebar-sports-list" id="sidebarSportsList">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="sidebar-block sidebar-history-block">
+              <div class="sidebar-label-row">
+                <span class="sidebar-label">Chat History</span>
+                <span class="history-count" id="historyCount">0</span>
+              </div>
+              <div class="chat-history-list" id="chatHistoryList">
+                <p class="history-empty">No saved conversations yet. Start asking!</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Conversation Area -->
+          <div class="chat-main">
+            <div class="chat-topbar">
+              <div class="chat-topbar-left">
+                <button type="button" class="btn btn-glass btn-sm sidebar-open-btn" id="openSidebarBtn" aria-label="Open sports & history sidebar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                  Menu
+                </button>
+                <div class="active-context-badges">
+                  <span class="context-pill" id="activeSportBadge">All Sports</span>
+                  <span class="context-pill pill-green" id="activeLangBadge">Auto (EN / ಕನ್ನಡ)</span>
+                </div>
+              </div>
+
+              <div class="chat-topbar-actions">
+                <button type="button" class="btn btn-glass btn-sm" id="clearChatBtn" title="Clear current conversation messages">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                  Clear Conversation
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+              <!-- Welcome View + Messages -->
+            </div>
+
+            <!-- Suggested Questions Strip -->
+            <div class="suggested-strip" id="suggestedStrip">
+              <div class="suggested-strip-head">
+                <span class="suggested-title">Suggested Questions</span>
+                <button type="button" class="toggle-kn-prompts" id="toggleKannadaPromptsBtn">ಕನ್ನಡ Prompts</button>
+              </div>
+              <div class="suggested-chips" id="suggestedChips">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Chat Composer -->
+            <form class="chat-composer" id="chatForm">
+              <div class="composer-box">
+                <textarea
+                  id="chatInput"
+                  rows="1"
+                  maxlength="4000"
+                  placeholder="Ask about any sport, rule, record, or live score (EN / ಕನ್ನಡ)..."
+                  aria-label="Ask Sportify AI"
+                ></textarea>
+                <button type="submit" class="btn btn-primary send-btn" id="sendChatBtn" aria-label="Send message">
+                  <span class="send-label">Send</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+              <div class="composer-meta">
+                <span>Press <strong>Enter</strong> to send • <strong>Shift + Enter</strong> for new line</span>
+                <span id="charCounter">0 / 4000</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Sports Information Section -->
+    <section class="section-block" id="live-scores">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">REAL-TIME MULTI-API HUB</span>
+            <h2 class="section-title">Live Scores, Schedules &amp; Standings</h2>
+            <p class="section-desc">
+              Live match updates, tournament fixtures, championship tables, and global athlete lookups.
+            </p>
+          </div>
+          <div class="live-actions-right">
+            <span class="last-updated-tag" id="liveUpdatedTag">Updating...</span>
+            <button type="button" class="btn btn-glass btn-sm" id="refreshLiveBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh Feed
+            </button>
+          </div>
+        </div>
+
+        <!-- Hub Tabs -->
+        <div class="hub-tabs" role="tablist">
+          <button type="button" class="hub-tab active" data-tab="scores">Live Scores &amp; Fixtures</button>
+          <button type="button" class="hub-tab" data-tab="standings">Standings &amp; Rankings</button>
+          <button type="button" class="hub-tab" data-tab="search">Player &amp; Team Lookup</button>
+        </div>
+
+        <!-- Tab 1: Live Scores -->
+        <div class="hub-panel active" id="panel-scores">
+          <div class="live-sport-pills" id="liveSportFilter">
+            <button type="button" class="filter-pill active" data-live-sport="all">All Featured</button>
+            <button type="button" class="filter-pill" data-live-sport="football">Football</button>
+            <button type="button" class="filter-pill" data-live-sport="basketball">Basketball</button>
+            <button type="button" class="filter-pill" data-live-sport="cricket">Cricket</button>
+            <button type="button" class="filter-pill" data-live-sport="formula1">Formula 1</button>
+            <button type="button" class="filter-pill" data-live-sport="tennis">Tennis</button>
+            <button type="button" class="filter-pill" data-live-sport="chess">Chess</button>
+            <button type="button" class="filter-pill" data-live-sport="baseball">Baseball</button>
+            <button type="button" class="filter-pill" data-live-sport="hockey">Hockey</button>
+          </div>
+
+          <div id="liveFeedWarnings" class="feed-warnings" hidden></div>
+          <div id="liveMatchesGrid" class="matches-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Standings & Rankings -->
+        <div class="hub-panel" id="panel-standings" hidden>
+          <div class="live-sport-pills" id="standingsSportFilter">
+            <button type="button" class="filter-pill active" data-standing-sport="football">Premier League</button>
+            <button type="button" class="filter-pill" data-standing-sport="formula1">F1 Drivers</button>
+            <button type="button" class="filter-pill" data-standing-sport="basketball">NBA Standings</button>
+            <button type="button" class="filter-pill" data-standing-sport="chess">Chess.com Blitz</button>
+            <button type="button" class="filter-pill" data-standing-sport="baseball">MLB</button>
+            <button type="button" class="filter-pill" data-standing-sport="hockey">NHL</button>
+          </div>
+          <div class="glass-card standings-card">
+            <div class="standings-header">
+              <h3 id="standingsTitle">League Standings</h3>
+              <span class="source-pill" id="standingsSource">Loading...</span>
+            </div>
+            <div class="table-scroll" id="standingsTableWrap">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Player & Team Lookup -->
+        <div class="hub-panel" id="panel-search" hidden>
+          <form class="entity-search-form" id="entitySearchForm">
+            <input type="text" id="entitySearchInput" placeholder="Search any player or team (e.g. Virat Kohli, Arsenal, LeBron James, Magnus Carlsen)..." required minlength="2" />
+            <button type="submit" class="btn btn-primary">Search Stats &amp; Profiles</button>
+          </form>
+          <div id="entitySearchResults" class="search-results-area">
+            <p class="muted-hint">Enter a player or team name above to query live sports databases and Sportify AI's legends catalog.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section-block" id="about-us">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-intro">
+            <span class="section-kicker">ABOUT SPORTIFY AI</span>
+            <h2 class="section-title">Built for Sports Fans, Analysts &amp; Curious Minds Worldwide</h2>
+            <p class="section-desc">
+              Sportify AI combines Google Gemini reasoning with real-time sports data feeds to deliver one cohesive destination across 18 global sports — without noisy clutter or fabricated statistics.
+            </p>
+            <div class="about-cta-row">
+              <button type="button" class="btn btn-primary" id="aboutStartChatBtn">Launch AI Assistant</button>
+              <a href="#live-scores" class="btn btn-outline">Check Live Feeds</a>
+            </div>
+          </div>
+
+          <div class="about-pillars">
+            <article class="pillar-card glass-card">
+              <div class="pillar-icon blue">⚡</div>
+              <h3>Real-Time API Grounding</h3>
+              <p>Connects to ESPN public feeds, Jolpica F1, Chess.com, Lichess, TheSportsDB, and optional CricketData &amp; PandaScore keys for live scores and standings.</p>
+            </article>
+            <article class="pillar-card glass-card">
+              <div class="pillar-icon green">🌐</div>
+              <h3>English &amp; ಕನ್ನಡ Support</h3>
+              <p>Ask questions naturally in English or Kannada script and switch response language anytime with zero friction.</p>
+            </article>
+            <article class="pillar-card glass-card">
+              <div class="pillar-icon blue">🛡️</div>
+              <h3>Strict Accuracy First</h3>
+              <p>Engineered to avoid inventing stats or scores — transparently stating when real-time feeds are unavailable or historical cutoffs apply.</p>
+            </article>
+            <article class="pillar-card glass-card">
+              <div class="pillar-icon green">💾</div>
+              <h3>Persistent Chat History</h3>
+              <p>Every conversation is stored in SQLite or PostgreSQL so you can revisit analyses, switch sports, or create an account seamlessly.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Sportify AI" class="footer-logo" />
+        <div>
+          <strong>Sportify AI</strong> — Your All-in-One Sports Assistant
+          <p class="footer-note">Powered by Google Gemini AI &amp; multi-sport public APIs. API keys remain strictly server-side.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#explore-sports">18 Sports</a>
+        <a href="#chat-workspace">AI Chat</a>
+        <a href="#live-scores">Live Scores</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sport Detail Knowledge Modal -->
+  <div class="modal-backdrop" id="sportModal" hidden role="dialog" aria-modal="true" aria-labelledby="sportModalTitle">
+    <div class="modal-card glass-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-sport-icon" id="sportModalIcon"></span>
+          <div>
+            <h3 id="sportModalTitle">Sport Details</h3>
+            <p id="sportModalSub" class="modal-subtitle"></p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeSportModalBtn" aria-label="Close sport details">✕</button>
+      </div>
+      <div class="modal-body" id="sportModalBody">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="sportModalCloseFooter">Close</button>
+        <button type="button" class="btn btn-primary" id="sportModalAskAiBtn">Chat About This Sport →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Signup Modal -->
+  <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card glass-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="authModalTitle">Welcome to Sportify AI</h3>
+          <p class="modal-subtitle">Sync your sports chat history across sessions</p>
+        </div>
+        <button type="button" class="modal-close" id="closeAuthModalBtn" aria-label="Close authentication modal">✕</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <div class="form-group" id="authNameGroup" hidden>
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g. Aarav Gowda" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Minimum 6 characters" required minlength="6" autocomplete="current-password" />
+        </div>
+        <div class="form-group" id="authLangGroup" hidden>
+          <label for="authLanguage">Preferred AI Language</label>
+          <select id="authLanguage">
+            <option value="auto">Auto (English &amp; ಕನ್ನಡ)</option>
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          </select>
+        </div>
+
+        <div class="form-error" id="authErrorBox" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gemini .env Setup Guide Modal -->
+  <div class="modal-backdrop" id="aiSetupModal" hidden role="dialog" aria-modal="true" aria-labelledby="aiSetupModalTitle">
+    <div class="modal-card glass-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="aiSetupModalTitle">Configure Google Gemini API</h3>
+          <p class="modal-subtitle">Environment-based setup (never exposed to browser JavaScript)</p>
+        </div>
+        <button type="button" class="modal-close" id="closeAiSetupModalBtn" aria-label="Close API setup modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dossier-section">
+          <h4>Step 1 — Get a Free Gemini Key</h4>
+          <p class="modal-subtitle">Create an API key in Google AI Studio: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="accent-link">aistudio.google.com/apikey</a></p>
+        </div>
+        <div class="dossier-section">
+          <h4>Step 2 — Add to <code>.env</code></h4>
+          <p class="modal-subtitle">Open <code>d:\sports chatbot\.env</code> and paste your key:</p>
+          <pre class="env-snippet">GEMINI_API_KEY=your_actual_api_key_here</pre>
+        </div>
+        <div class="dossier-section">
+          <h4>Step 3 — Save &amp; Verify</h4>
+          <p class="modal-subtitle">Save <code>.env</code> — changes are detected automatically without restarting the server.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="copyEnvSnippetBtn">Copy .env Line</button>
+        <button type="button" class="btn btn-primary" id="verifyAiSetupBtn">Verify .env Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/sports.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}" defer></script>
+</body>
+</html>
